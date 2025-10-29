@@ -1,0 +1,167 @@
+* {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .banner-container {
+            width: 90%;
+            max-width: 1200px;
+            height: 400px;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            border-radius: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            /* e. Prefijos de navegador para compatibilidad entre navegadores modernos (-webkit-,-moz-) */
+            -webkit-transition: box-shadow 0.5s ease;
+            -moz-transition: box-shadow 0.5s ease;
+            -o-transition: box-shadow 0.5s ease;
+            transition: box-shadow 0.5s ease;
+        }
+
+        /* Efecto de sombra que cambia al hover  */
+        .banner-container:hover {
+            box-shadow: 0 25px 80px rgba(0, 0, 0, 0.5);
+        }
+
+        /* a. Logo simulado (círculo con letra D) */
+        .logo {
+            width: 150px;
+            height: 150px;
+            background: linear-gradient(135deg, #ff6b6b, #ee5a6f);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 72px;
+            font-weight: bold;
+            color: white;
+            cursor: pointer;
+            position: relative;
+            z-index: 10;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            
+            /* b. Animación inicial: crecer y rotar 360° en 3 segundos con ease-in-out */
+            /* Usamos transformaciones 3D (rotateY, scale) */
+            -webkit-animation: logoEntrance 3s ease-in-out, float 3s ease-in-out 3s infinite;
+            -moz-animation: logoEntrance 3s ease-in-out, float 3s ease-in-out 3s infinite;
+            -o-animation: logoEntrance 3s ease-in-out, float 3s ease-in-out 3s infinite;
+            animation: logoEntrance 3s ease-in-out, float 3s ease-in-out 3s infinite;
+            
+            /* c. Prefijos de navegador para las transiciones del hover */
+            /* Estas propiedades aseguran compatibilidad en Chrome, Firefox, Opera, etc. */
+            -webkit-transition: all 0.4s ease;
+            -moz-transition: all 0.4s ease;
+            -o-transition: all 0.4s ease;
+            transition: all 0.4s ease;
+        }
+
+        /* b. Animación de entrada: aparece creciendo desde 0 y rotando 360° */
+        /* Transformaciones 3D: rotateY para rotación en eje Y, scale para crecimiento */
+        /* e. Usamos prefijos -webkit- para Safari/Chrome, sin prefijo para estándar */
+        @-webkit-keyframes logoEntrance {
+            0% {
+                -webkit-transform: scale(0) rotateY(0deg);
+                transform: scale(0) rotateY(0deg);
+                opacity: 0;
+            }
+            100% {
+                -webkit-transform: scale(1) rotateY(360deg);
+                transform: scale(1) rotateY(360deg);
+                opacity: 1;
+            }
+        }
+
+        @-moz-keyframes logoEntrance {
+            0% {
+                -moz-transform: scale(0) rotateY(0deg);
+                transform: scale(0) rotateY(0deg);
+                opacity: 0;
+            }
+            100% {
+                -moz-transform: scale(1) rotateY(360deg);
+                transform: scale(1) rotateY(360deg);
+                opacity: 1;
+            }
+        }
+
+        @keyframes logoEntrance {
+            0% {
+                -webkit-transform: scale(0) rotateY(0deg);
+                -moz-transform: scale(0) rotateY(0deg);
+                transform: scale(0) rotateY(0deg);
+                opacity: 0;
+            }
+            100% {
+                -webkit-transform: scale(1) rotateY(360deg);
+                -moz-transform: scale(1) rotateY(360deg);
+                transform: scale(1) rotateY(360deg);
+                opacity: 1;
+            }
+        }
+
+        /* c. Al pasar el cursor sobre el logo: transición suave */
+        /* Cambia el color de fondo y la sombra gradualmente */
+        .logo:hover {
+            background: linear-gradient(135deg, #4facfe, #00f2fe);
+            box-shadow: 0 15px 40px rgba(79, 172, 254, 0.5);
+            /* e. Prefijos para transform: -webkit- para navegadores basados en WebKit */
+            /* -moz- para Firefox, */
+            -webkit-transform: scale(1.15);
+            -moz-transform: scale(1.15);
+            transform: scale(1.15);
+        }
+
+        /* d. Animación continua de flotación */
+        /* Esta animación se ejecuta infinitamente después de la animación inicial */
+        /* Simula un efecto de levitación suave hacia arriba y abajo */
+        /* e. Incluimos prefijos -webkit-, -moz- para compatibilidad */
+        @-webkit-keyframes float {
+            0%, 100% {
+                -webkit-transform: translateY(0);
+                transform: translateY(0);
+            }
+            50% {
+                -webkit-transform: translateY(-20px);
+                transform: translateY(-20px);
+            }
+        }
+
+        @-moz-keyframes float {
+            0%, 100% {
+                -moz-transform: translateY(0);
+                transform: translateY(0);
+            }
+            50% {
+                -moz-transform: translateY(-20px);
+                transform: translateY(-20px);
+            }
+        }
+
+        @keyframes float {
+            0%, 100% {
+                -webkit-transform: translateY(0);
+                -moz-transform: translateY(0);
+                transform: translateY(0);
+            }
+            50% {
+                -webkit-transform: translateY(-20px);
+                -moz-transform: translateY(-20px);
+                transform: translateY(-20px);
+            }
+        }
+
+        
